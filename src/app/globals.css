@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #000000;
+  --color-ink-soft: #0a0a0a;
+  --color-ink-card: #141414;
+  --color-ink-card-2: #1a1a1a;
+  --color-ink-line: #2c2c2c;
+  --color-paper: #ffffff;
+  --color-lime: #c8f542;
+  --color-lime-deep: #9ecb1f;
+  --color-lime-soft: #eef9c8;
+  --color-smoke: #6b6b66;
+  --color-ash: #a3a3a3;
+  --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+/* Anchor targets must clear the 64px fixed header — without this the
+   section heading lands exactly underneath the header when a nav link
+   is clicked, which reads as "the navbar does nothing". */
+section[id] { scroll-margin-top: 5rem; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+
+::selection { background: #c8f542; color: #111111; }
+
+/* ---- keyframes ---- */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pulseRing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes glowPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 245, 66, 0.45); } 50% { box-shadow: 0 0 0 12px rgba(200, 245, 66, 0); } }
+@keyframes barGrow { from { width: 0; } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+.animate-marquee { animation: marquee 26s linear infinite; }
+.animate-marquee-fast { animation: marquee 18s linear infinite; }
+.animate-spin-slow { animation: spinSlow 18s linear infinite; }
+.animate-float { animation: floatY 4.5s ease-in-out infinite; }
+.animate-glow { animation: glowPulse 2.2s ease-out infinite; }
+.animate-pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  color: transparent;
+}
