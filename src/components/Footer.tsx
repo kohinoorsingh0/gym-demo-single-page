@@ -35,10 +35,8 @@ export default function Footer() {
               <li><a href="#programs" className="hover:text-lime">Programs</a></li>
               <li><a href="#trainers" className="hover:text-lime">Trainers</a></li>
               <li><a href="#plans" className="hover:text-lime">Memberships</a></li>
-              <li><a href="#schedule" className="hover:text-lime">Schedule</a></li>
               <li><a href="#gallery" className="hover:text-lime">Gallery</a></li>
               <li><a href="#reviews" className="hover:text-lime">Reviews</a></li>
-              <li><a href="#faq" className="hover:text-lime">FAQ</a></li>
             </ul>
           </div>
           <div>

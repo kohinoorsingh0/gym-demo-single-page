@@ -9,7 +9,6 @@ const links = [
   { label: "Programs", href: "#programs" },
   { label: "Trainers", href: "#trainers" },
   { label: "Memberships", href: "#plans" },
-  { label: "Schedule", href: "#schedule" },
   { label: "Gallery", href: "#gallery" },
   { label: "Reviews", href: "#reviews" },
 ];

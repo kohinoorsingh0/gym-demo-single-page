@@ -6,8 +6,10 @@ import { results } from "@/data/site";
 import { FadeUp, SectionHeading } from "@/components/Reveal";
 
 /**
- * Before/after drag slider. Both halves use the same photo (trainer-0)
- * with different treatments so the drag handle reveals a visible change.
+ * Before/after drag slider. The before and after halves are two different
+ * photos of the same member: before.webp (heavier) and after.webp (fit),
+ * with faces aligned (eyes at the same height), so the drag handle reveals
+ * a visible change.
  */
 export default function BeforeAfter() {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,10 +31,10 @@ export default function BeforeAfter() {
           sub="Drag the slider to see the difference consistent training makes."
         />
 
-        <FadeUp className="mx-auto mt-10 max-w-3xl" delay={0.1}>
+        <FadeUp className="mx-auto mt-10 max-w-xl" delay={0.1}>
           <div
             ref={ref}
-            className="relative aspect-[4/3] touch-none overflow-hidden rounded-[20px] border border-ink-line select-none sm:aspect-[16/10]"
+            className="relative aspect-[3/4] touch-none overflow-hidden rounded-[20px] border border-ink-line select-none"
             onPointerDown={(e) => {
               (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
               update(e.clientX);
@@ -53,25 +55,25 @@ export default function BeforeAfter() {
           >
             {/* "After" — full colour */}
             <Image
-              src="/images/trainer-0.webp"
+              src="/images/after.webp"
               alt="After — IronFit member after consistent training"
-              width={506}
-              height={506}
+              width={960}
+              height={1280}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {/* "Before" — desaturated, clipped to the left of the handle */}
+            {/* "Before" — the same member before training, clipped to the left of the handle */}
             <div
               className="absolute inset-0"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
             >
               <Image
-                src="/images/trainer-0.webp"
+                src="/images/before.webp"
                 alt="Before — IronFit member before training"
-                width={506}
-                height={506}
+                width={960}
+                height={1280}
                 loading="lazy"
-                className="h-full w-full object-cover grayscale"
+                className="h-full w-full object-cover"
               />
             </div>
             <span className="absolute top-4 left-4 rounded-full bg-black/70 px-3 py-1 text-xs font-bold text-paper">BEFORE</span>
